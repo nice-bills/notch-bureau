@@ -69,7 +69,7 @@ flowchart LR
 | Program (devnet) | [`4ucSsrca8WS9LxJvoQZdhFscYnZ8DGDKMYcBhmBNPLVz`](https://explorer.solana.com/address/4ucSsrca8WS9LxJvoQZdhFscYnZ8DGDKMYcBhmBNPLVz?cluster=devnet) |
 | Sealed server attestation | [Phala attestation](https://0015f90bd03804232678c956ce789b09384f4b1d-8787.dstack-pha1-prod9.phala.network/attestation) |
 | Web app | [notch-bureau.onrender.com](https://notch-bureau.onrender.com) |
-| Android | [Sideload the APK](app/android-release/README.md) |
+| Android | [Download the APK](https://github.com/nice-bills/notch-bureau/releases/latest/download/notch.apk) (devnet, [how to install](app/android-release/README.md)) |
 
 ## Sponsors & partners
 

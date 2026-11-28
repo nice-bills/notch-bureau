@@ -1,7 +1,7 @@
 # Notch for Android (free, sideload only)
 
 `notch.apk` in this folder is the signed release build. No Play Store, no dApp Store, no paid account. **Devnet only: test money.**
-The APK is not committed; build it with the command below.
+Download: https://github.com/nice-bills/notch-bureau/releases/latest/download/notch.apk (or build it with the command below).
 
 ## Install on a phone
 
