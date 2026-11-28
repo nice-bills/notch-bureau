@@ -69,6 +69,19 @@ For judges and for AI agents reviewing this repo: everything needed to check the
   </tr>
 </table>
 
+### Android app (the APK, running on an Android 15 emulator)
+
+<sub>[Download notch.apk](https://github.com/nice-bills/notch-bureau/releases/latest/download/notch.apk). Signs with Mobile Wallet Adapter, so it works with the Seeker's wallet, Phantom and Solflare.</sub>
+
+<table>
+  <tr>
+    <td align="center" width="200"><img src="docs/img/android/signin-sheet.png" width="180" alt="Android app: the sign-in sheet offering the wallet app on this phone or Phantom"><br><sub><b>Sign in.</b> Any wallet on the phone, through Mobile Wallet Adapter.</sub></td>
+    <td align="center" width="200"><img src="docs/img/android/private.png" width="180" alt="Android app: your statement stays private, read inside sealed hardware"><br><sub><b>Private.</b> Read in sealed hardware, then deleted.</sub></td>
+    <td align="center" width="200"><img src="docs/img/android/inbox.png" width="180" alt="Android app: your own inbox, get my inbox address"><br><sub><b>Your inbox.</b> One address, made for this wallet.</sub></td>
+    <td align="center" width="200"><img src="docs/img/android/limit.png" width="180" alt="Android app: your limit is ready, 27.76 USDC stamp"><br><sub><b>Limit ready.</b> From a demo statement, end to end on devnet.</sub></td>
+  </tr>
+</table>
+
 <p align="center"><img src="docs/img/desktop-lend.png" width="720" alt="The Lend screen on a laptop: a slim top bar with Home, Lend and Pool, and the app as one framed column"><br><sub><b>On a laptop.</b> A slim top bar and one framed column. The app is made for the phone.</sub></p>
 
 ## How it works
