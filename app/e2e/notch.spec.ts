@@ -272,6 +272,11 @@ async function borrowFlow(s: Session, o: { shots?: string; extras?: boolean }) {
   await page.getByRole('dialog', { name: 'Paid back' }).getByRole('button', { name: 'Done' }).click();
   await expect(page.getByTestId('available')).toHaveText(`${usd2(limit)}USDC`);
   await expect(page.getByTestId('on-time')).toHaveText('0');
+  // a quick repayment does not count, so still no score (enclave/src/score.js)
+  await expect(page.getByTestId('score')).toHaveText('Not yet');
+  await expect(page.getByTestId('score-card')).toContainText('Repay your first loan on time');
+  await page.getByTestId('score-card').evaluate((el) => el.scrollIntoView({ block: 'center' }));
+  await page.getByTestId('score-card').screenshot({ path: 'e2e/screens/phone-09b-score.png' });
   await shot('repaid');
 
   // --- a deposit with no loan (sent as the bare instruction: the app always bundles it with a borrow), then take it back

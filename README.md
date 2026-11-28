@@ -6,14 +6,14 @@
 
 **Credit from the money history you already have.**
 
-No bank account, no credit score, no land or car to pledge. Your mobile money statement is the proof.
+No bank account, no credit score, no land or car to pledge. Your money statement is the proof.
 
 [![Solana devnet](https://img.shields.io/badge/Solana-devnet-9945FF?logo=solana&logoColor=white)](https://explorer.solana.com/address/4ucSsrca8WS9LxJvoQZdhFscYnZ8DGDKMYcBhmBNPLVz?cluster=devnet)
 [![Live demo](https://img.shields.io/badge/live%20demo-notch--bureau.onrender.com-111A33)](https://notch-bureau.onrender.com)
 [![Sealed server](https://img.shields.io/badge/Phala-attestation-1C7A4F)](https://0015f90bd03804232678c956ce789b09384f4b1d-8787.dstack-pha1-prod9.phala.network/attestation)
 [![License](https://img.shields.io/badge/license-none%20yet-lightgrey)](#license)
 
-### [Try it: notch-bureau.onrender.com](https://notch-bureau.onrender.com)
+### [Try it: notch-bureau.onrender.com](https://notch-bureau.onrender.com) · [Download the Android app (APK)](https://github.com/nice-bills/notch-bureau/releases/latest/download/notch.apk)
 
 <sub>Devnet only. Test money, no real funds.</sub>
 
@@ -21,11 +21,28 @@ No bank account, no credit score, no land or car to pledge. Your mobile money st
 
 </div>
 
+## Quick facts
+
+For judges and for AI agents reviewing this repo: everything needed to check the project, in one place.
+
+| | |
+|---|---|
+| Live web app | https://notch-bureau.onrender.com |
+| Android app (latest signed APK) | https://github.com/nice-bills/notch-bureau/releases/latest/download/notch.apk |
+| Solana program (devnet) | `4ucSsrca8WS9LxJvoQZdhFscYnZ8DGDKMYcBhmBNPLVz` |
+| Sealed server (Phala TEE) attestation | https://0015f90bd03804232678c956ce789b09384f4b1d-8787.dstack-pha1-prod9.phala.network/attestation |
+| Free test money (faucet) | https://notch-bureau-faucet.onrender.com/health |
+| Program source | [`programs/notch/src/lib.rs`](programs/notch/src/lib.rs) |
+| Limit and Notch score rules | [`enclave/src/underwrite.js`](enclave/src/underwrite.js), [`enclave/src/score.js`](enclave/src/score.js) |
+| Network | Solana devnet only. Test money, no real funds. |
+| Wallets | Phantom (iPhone and Android), any Mobile Wallet Adapter wallet in the Android app |
+
 ## What it does
 
 - **Get a limit.** Your mobile money provider emails your statement to a private Notch inbox. A sealed server checks the email's signature and turns it into a credit limit. It never keeps the statement.
 - **Borrow.** Put down 20%, take the rest in USDC, pay back with a flat 2% fee.
 - **Lend.** Put USDC in the pool. Pick **Safe** (paid first, smaller share of fees) or **Risky** (takes losses first, bigger share).
+- **Build a Notch score.** First-timers have no score. Each loan repaid on time adds 50 points (300 to 850), each late one costs 75, and a higher score unlocks a bigger limit. See [Notch score](#notch-score).
 - **Any app can check.** Other Solana programs call `check_credit` and get a yes or no plus a coarse band, never the exact limit.
 
 ## Screenshots
@@ -61,6 +78,32 @@ flowchart LR
 2. The sealed server checks the email's DKIM signature, so an edited or forged email fails. It signs a limit for one wallet and deletes the email.
 3. The Solana program checks that signature, then lets the wallet draw up to the limit.
 4. A missed payment sends the borrower's deposit to lenders first. Any loss left hits Risky, then Safe.
+
+## Notch score
+
+<img src="docs/img/home-score.png" width="300" align="right" alt="Home screen with the Notch score card: no score yet, and how to get one">
+
+A credit score built only from the borrower's own repayments, read from the Solana program. The sealed server and the app use the same rule ([`enclave/src/score.js`](enclave/src/score.js), [`app/src/score.ts`](app/src/score.ts), kept equal by a test).
+
+- **First loan: no score.** The limit comes from the statement alone, up to 50 USDC.
+- **Score = 550 + 50 per on-time repayment − 75 per late one**, kept between 300 and 850. A default sets it to 300 and closes the line.
+- **The score sets how far the limit can go:**
+
+| Score | Limit can go up to |
+|---|---|
+| No score / under 600 | 50 USDC |
+| 600 | 100 USDC |
+| 650 | 200 USDC |
+| 700 | 400 USDC |
+| 750 | 800 USDC |
+| 800 | 1,600 USDC |
+| 850 | 2,000 USDC |
+
+- **The statement still decides what you can afford** (30% of monthly income). The limit is the lower of the two.
+- **Limits last 30 days.** After that, or any time the score goes up, the borrower sends a fresh statement to get a new limit.
+- Only real repayments count: loans of 5+ USDC kept 7+ days, at most once per signed limit (enforced by the program).
+
+<br clear="right">
 
 ## On chain
 
@@ -144,7 +187,7 @@ tests/                   Program tests (LiteSVM)
 ## Honest limits
 
 - Devnet only. Not audited. Not for real money.
-- Today it reads MTN MoMo statements only.
+- Today it reads MTN MoMo statements only. Other banks and providers are the next step ([design](docs/UNIVERSAL-STATEMENTS.md)).
 - The exact limit is public on chain; `check_credit` returns only a band. Mainnet would hide it.
 
 More: [Research](RESEARCH.md) · [Sealed server](enclave/README.md) · [Supabase](supabase/README.md) · [SDK](sdk/README.md) · [Android](app/android-release/README.md)

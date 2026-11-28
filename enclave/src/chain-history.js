@@ -49,6 +49,7 @@ export async function getCreditHistory(wallet, {
   const idHash = hasExt ? data.subarray(122, 154) : null;
   return {
     repaidOnTime: data.readUInt32LE(72),
+    repaidLate: data.readUInt32LE(76),
     frozen: data[88] === 1,
     drawn: data.length >= 98 ? data.readBigUInt64LE(56) : 0n,
     due: data.length >= 98 ? Number(data.readBigInt64LE(64)) : 0,

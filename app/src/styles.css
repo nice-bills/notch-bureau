@@ -847,3 +847,12 @@ details.fallback ol{margin:0;padding:0 0 4px 20px;line-height:1.5}
 details.fallback li{padding:3px 0}
 details.fallback b{color:var(--ink);font-weight:600}
 details.fallback .help{margin:4px 0 12px}
+
+/* Notch score */
+.score-card{display:flex;flex-direction:column;gap:10px}
+.sc-top{display:flex;align-items:center;justify-content:space-between}
+.sc-num{font-size:44px;font-weight:700;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.sc-bar{position:relative;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--verm),var(--amber) 45%,var(--green));margin:4px 0 2px}
+.sc-bar i{position:absolute;top:50%;width:14px;height:14px;border-radius:50%;background:var(--paper);border:3px solid var(--ink);transform:translate(-50%,-50%);box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.sc-num.none{font-size:28px;color:var(--faint)}
+.sc-how{font-size:12px;opacity:.8}

@@ -14,6 +14,7 @@ import { FaucetButton, NeedsTestMoney, useSticky } from './Faucet';
 import { Onboarding, WelcomeBack } from './Onboarding';
 import { useOnboard } from './onboard';
 import { useDesk } from './desk';
+import { nextStep, notchScore, SCORE_MAX, SCORE_MIN } from './score';
 
 /** Ata + idempotent create, so a wallet that never held test USDC still works. */
 export async function withAta(a: NotchAddresses, owner: ReturnType<typeof address>) {
@@ -169,6 +170,8 @@ function HomeConnected() {
         </>
       )}
 
+      {!loading && <ScoreCard line={line} limit={s.limit} onRefresh={s.live && !s.drawn ? () => { if (connected) startNewStatement(connected.address); session.setSigned(null); go('limit'); } : null} />}
+
       {!loading && line && (
         <>
           <div className="sect"><h2>Your line</h2></div>
@@ -187,6 +190,35 @@ function HomeConnected() {
       )}
       {repayOpen && line && <RepaySheet onClose={() => setRepayOpen(false)} />}
     </div>
+  );
+}
+
+/** The Notch score: built from repayments on chain, so a first-timer has none. It sets how far the limit can go. */
+function ScoreCard({ line, limit, onRefresh }: { line: ReturnType<typeof useChain>['line']; limit: bigint; onRefresh: (() => void) | null }) {
+  const sc = notchScore({ repaidOnTime: line?.repaidOnTime ?? 0, repaidLate: line?.repaidLate ?? 0, frozen: !!line?.defaulted });
+  const next = nextStep(sc);
+  const pos = sc.score === null ? 0 : (sc.score - SCORE_MIN) / (SCORE_MAX - SCORE_MIN);
+  const capMicro = BigInt(sc.capUsdc) * 1_000_000n;
+  const canLift = onRefresh && sc.score !== null && limit > 0n && capMicro > limit;
+  return (
+    <>
+      <div className="sect"><h2>Your Notch score</h2></div>
+      <section className="card pcard score-card" aria-label="Your Notch score" data-testid="score-card">
+        <div className="sc-top">
+          <span className={cx('sc-num', sc.score === null && 'none')} data-testid="score">{sc.score ?? 'Not yet'}</span>
+          {sc.score !== null && <span className={cx('tag', sc.band === 'Defaulted' && 'bad', (sc.band === 'Good' || sc.band === 'Excellent') && 'good')}>{sc.band.toUpperCase()}</span>}
+        </div>
+        {sc.score !== null && <div className="sc-bar" aria-hidden="true"><i style={{ left: `${pos * 100}%` }} /></div>}
+        <p className="help" style={{ margin: 0 }}>
+          {sc.band === 'Defaulted' ? 'A missed payment closed this line.'
+            : sc.score === null ? `Repay your first loan on time to get a score. Until then your limit goes up to ${sc.capUsdc} USDC.`
+              : `Your score lets your limit go up to ${sc.capUsdc.toLocaleString()} USDC. Your statement still decides what you can afford.`}
+          {next && sc.score !== null && ` Reach ${next.score} to unlock ${next.capUsdc.toLocaleString()} USDC.`}
+        </p>
+        <p className="help sc-how" style={{ margin: 0 }}>+50 for each loan repaid on time, −75 for each late one.</p>
+        {canLift && <button type="button" className="textlink" style={{ margin: '4px 0 0', padding: 0, alignSelf: 'flex-start' }} onClick={onRefresh!}>Send a fresh statement to use your score</button>}
+      </section>
+    </>
   );
 }
 
