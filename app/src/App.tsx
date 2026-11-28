@@ -12,7 +12,7 @@ import { submitSigned } from './chain';
 import { explainError } from './errors';
 import { PHANTOM_LINK_NAME, linkedAddress, takeError, takeSignedTransaction } from './phantom-link';
 import { WC_NAME } from './walletconnect';
-import { browseLinks, isIOSOtherBrowser, isPhone } from './device';
+import { browseLinks, isIOSHomeScreen, isIOSOtherBrowser, isPhone } from './device';
 import { isNativeApp } from './native';
 import { FaucetButton } from './Faucet';
 import { claimLatest, newTabReturn, supersededByNewerTab } from './tabs';
@@ -410,11 +410,13 @@ function SignInSheet({ onClose, pollar, setPollar }: { onClose: () => void; poll
         )}
       </div>
       {isIOSOtherBrowser && (
-        <p className="note-ios" role="note">On iPhone the Phantom app answers in Safari. Open this page in Safari to use it, or use “Open in Phantom’s browser” below.</p>
+        <p className="note-ios" role="note">{isIOSHomeScreen
+          ? 'From the Home Screen icon, Phantom can’t send you back here. Tap “Open in Phantom’s browser” below: Notch runs inside Phantom.'
+          : 'On iPhone the Phantom app answers in Safari. Open this page in Safari to use it, or use “Open in Phantom’s browser” below.'}</p>
       )}
       {/* one obvious choice above; the other ways one tap away (on a small phone the full list needed scrolling) */}
       {/* Not in the Android app: wallet browsers cannot open its local page, and Google refuses sign-in inside a WebView. */}
-      {!isNativeApp && <details className="more" open={!wallets.length || undefined}>
+      {!isNativeApp && <details className="more" open={!wallets.length || isIOSOtherBrowser || undefined}>
         <summary>More ways to connect</summary>
       {isPhone && (
           <div className="stack" style={{ marginTop: 4 }} aria-label="Open in a wallet app">

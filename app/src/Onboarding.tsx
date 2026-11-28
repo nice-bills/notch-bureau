@@ -11,6 +11,12 @@ import { Btn, Icon, cx } from './ui';
 import { GOALS, PAID, STEP, STEPS, forGoal, getOnboard, setOnboard, useOnboard, type Goal, type Paid } from './onboard';
 import { buzz } from './glass';
 import { PhoneQr, useDesk } from './desk';
+import { isIOS } from './device';
+import { isNativeApp } from './native';
+
+// The signed Android app (GitHub Releases always serves the newest build at this address). Not on iPhone or inside it.
+const APK_URL = 'https://github.com/nice-bills/notch-bureau/releases/latest/download/notch.apk';
+const showApk = !isNativeApp && !isIOS;
 
 /** The progress bar: always the same ten steps, from the promise to the first loan. It remembers where it last stood,
  * so moving to the next step (even onto a different screen, like Get your limit) fills from there instead of jumping. */
@@ -234,6 +240,7 @@ function Pitch() {
         <div className="onb-links">
           <button type="button" className="textlink" onClick={openSignIn}>I already use Notch</button>
           <button type="button" className="textlink" onClick={() => go('lend')}>I want to lend</button>
+          {showApk && <a className="textlink" href={APK_URL} download>Get the Android app</a>}
         </div>
         <p className="welcome-dev">Solana devnet only. Test money, no real funds.</p>
       </div>
