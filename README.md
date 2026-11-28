@@ -10,16 +10,24 @@ No bank account, no credit score, no land or car to pledge. Your money statement
 
 [![Solana devnet](https://img.shields.io/badge/Solana-devnet-9945FF?logo=solana&logoColor=white)](https://explorer.solana.com/address/4ucSsrca8WS9LxJvoQZdhFscYnZ8DGDKMYcBhmBNPLVz?cluster=devnet)
 [![Live demo](https://img.shields.io/badge/live%20demo-notch--bureau.onrender.com-111A33)](https://notch-bureau.onrender.com)
+[![Android APK](https://img.shields.io/badge/Android-download%20APK-3DDC84?logo=android&logoColor=white)](https://github.com/nice-bills/notch-bureau/releases/latest/download/notch.apk)
 [![Sealed server](https://img.shields.io/badge/Phala-attestation-1C7A4F)](https://0015f90bd03804232678c956ce789b09384f4b1d-8787.dstack-pha1-prod9.phala.network/attestation)
 [![License](https://img.shields.io/badge/license-none%20yet-lightgrey)](#license)
 
-### [Watch the demo (1:38)](https://youtu.be/fjKgqrmdN9E) · [Try it: notch-bureau.onrender.com](https://notch-bureau.onrender.com) · [Download the Android app (APK)](https://github.com/nice-bills/notch-bureau/releases/latest/download/notch.apk)
+### [📱 Download the Android app (APK)](https://github.com/nice-bills/notch-bureau/releases/latest/download/notch.apk) · [Watch the demo (1:38)](https://youtu.be/fjKgqrmdN9E) · [Try it on the web](https://notch-bureau.onrender.com)
 
 <sub>Devnet only. Test money, no real funds.</sub>
 
 <img src="docs/img/desktop-landing.png" width="860" alt="Notch landing page on a laptop: the headline on the left, a wall of postage stamps and an airmail envelope on the right, and a QR code to open Notch on a phone">
 
 </div>
+
+## Two ways to use Notch
+
+| | How | Wallet |
+|---|---|---|
+| **Android app** (phones and Solana Seeker) | **[Download notch.apk](https://github.com/nice-bills/notch-bureau/releases/latest/download/notch.apk)**, open it, allow install from this source | Any Mobile Wallet Adapter wallet (Seeker's wallet, Phantom, Solflare) |
+| **Web app** | [notch-bureau.onrender.com](https://notch-bureau.onrender.com) (iPhone: Add to Home Screen) | Phantom |
 
 ## Quick facts
 
