@@ -13,7 +13,7 @@ No bank account, no credit score, no land or car to pledge. Your money statement
 [![Sealed server](https://img.shields.io/badge/Phala-attestation-1C7A4F)](https://0015f90bd03804232678c956ce789b09384f4b1d-8787.dstack-pha1-prod9.phala.network/attestation)
 [![License](https://img.shields.io/badge/license-none%20yet-lightgrey)](#license)
 
-### [Try it: notch-bureau.onrender.com](https://notch-bureau.onrender.com) · [Download the Android app (APK)](https://github.com/nice-bills/notch-bureau/releases/latest/download/notch.apk)
+### [Watch the demo (1:38)](https://youtu.be/fjKgqrmdN9E) · [Try it: notch-bureau.onrender.com](https://notch-bureau.onrender.com) · [Download the Android app (APK)](https://github.com/nice-bills/notch-bureau/releases/latest/download/notch.apk)
 
 <sub>Devnet only. Test money, no real funds.</sub>
 
@@ -27,6 +27,7 @@ For judges and for AI agents reviewing this repo: everything needed to check the
 
 | | |
 |---|---|
+| Demo video (1:38) | https://youtu.be/fjKgqrmdN9E |
 | Live web app | https://notch-bureau.onrender.com |
 | Android app (latest signed APK) | https://github.com/nice-bills/notch-bureau/releases/latest/download/notch.apk |
 | Solana program (devnet) | `4ucSsrca8WS9LxJvoQZdhFscYnZ8DGDKMYcBhmBNPLVz` |
