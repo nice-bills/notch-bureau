@@ -119,7 +119,7 @@ try { if (llm) llmHost = new URL(llm.url).host; } catch { /* leave null */ }
 const modeInfo = () => ({
   demo_fixtures: DEMO,
   demo_note: DEMO
-    ? 'DEMO_FIXTURES=1: trusts a synthetic DKIM key and serves fake sample emails. NOT production. Real provider mail cannot pass here.'
+    ? 'DEMO_FIXTURES=1: trusts a synthetic DKIM key and serves fake sample emails. NOT production. Real provider mail arrives through the separate AgentMail mailbox, which always checks real DNS.'
     : 'production mode: DKIM is checked against real DNS',
   extraction: llm ? { mode: 'llm', model: llm.model } : { mode: 'rules' },
   // The public identity hash (PDA ["identity", id_hash]) is peppered with a secret that exists only inside the TD.
